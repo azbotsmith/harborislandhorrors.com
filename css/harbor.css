@@ -175,3 +175,7 @@ body.home-v2 .hih-hero .hih-lede { text-align: left; margin-left: auto !importan
 }
 .rr-correct { margin-top: 1rem; }
 @media (max-width: 600px) { .rr-row { grid-template-columns: minmax(0, 1fr); } }
+
+/* Editorial update Dec 24, 2026: 'Who owns the water?' is the primary header title; keep mixed case */
+.v2-logo-name { text-transform: none; letter-spacing: 0.01em; }
+.status-reported { color: #1e40af; }
