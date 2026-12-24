@@ -77,7 +77,7 @@
       name: "Nueces River Authority",
       email: "cgonzales@nueces-ra.org",
       portal: "",
-      help: 'Email: cgonzales@nueces-ra.org. The Authority lists this address for written comments on its <a href="https://nueces-ra.org/wp-content/uploads/2026/12/Agenda.Dec_.2026.UPDATED.12.10.26.pdf" rel="noopener">December 16, 2026 board agenda</a>. The Nueces River Authority does not publish a designated Public Information Act email address online, so before sending, you may want to confirm the designated address by calling 830-278-6810.',
+      help: 'Email: cgonzales@nueces-ra.org. The Authority lists this address for written comments on its <a href="https://nueces-ra.org/wp-content/uploads/2026/12/Agenda.Dec_.2026.UPDATED.12.10.26.pdf" rel="noopener">December 16, 2026 board agenda</a>. We couldn\'t find a designated Public Information Act email address for the Nueces River Authority online, so before sending, you may want to confirm the designated address by calling 830-278-6810.',
       subject: "Public Information Act request: Harbor Island / South Texas Offshore Water (STOW)",
       items: [
         "The agreement between the Nueces River Authority and IDE Technologies for the Harbor Island / South Texas Offshore Water project, and any amendments.",
