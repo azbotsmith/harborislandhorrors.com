@@ -29,6 +29,7 @@
         <a href="#ties">Ties</a>
         <a href="#timeline">Timeline</a>
         <a href="#records">Records</a>
+        <a href="#involved">Get Involved</a>
         <a href="#sources">Sources</a>
       </nav>
     </div>
@@ -241,6 +242,55 @@
             </ul>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="hih-section" id="involved" aria-labelledby="involved-h">
+      <div class="wrap">
+        <h2 id="involved-h">Get involved</h2>
+        <p class="lede">Ask for the records yourself. This form writes a Texas Public Information Act request for you to review and send to the agency.</p>
+        <p class="rr-note" id="rr-privacy"><strong>This website does not collect or store what you type here.</strong> The form stays in your browser. Your request goes to the agency you choose, from your own email or through that agency's portal. It does not come to AZ Botsmith.</p>
+        <form class="v2-card rr-form" id="rr-form" autocomplete="on">
+          <div class="rr-field">
+            <label for="rr-agency">Agency</label>
+            <select id="rr-agency" name="agency">
+              <option value="nra">Nueces River Authority</option>
+              <option value="port">Port of Corpus Christi Authority</option>
+              <option value="twdb">Texas Water Development Board</option>
+            </select>
+            <p class="rr-help" id="rr-agency-help"></p>
+          </div>
+          <div class="rr-row">
+            <div class="rr-field">
+              <label for="rr-name">Your name</label>
+              <input id="rr-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="rr-field">
+              <label for="rr-email">Your email</label>
+              <input id="rr-email" name="email" type="email" autocomplete="email" required>
+            </div>
+          </div>
+          <fieldset class="rr-field rr-choices">
+            <legend>Records to request</legend>
+            <div id="rr-choices"></div>
+          </fieldset>
+          <div class="rr-field">
+            <label for="rr-extra">Other records (optional)</label>
+            <textarea id="rr-extra" name="extra" rows="3" placeholder="Describe any other existing records you want."></textarea>
+          </div>
+          <div class="rr-field">
+            <label for="rr-preview">Your request</label>
+            <textarea id="rr-preview" rows="12" readonly aria-describedby="rr-privacy"></textarea>
+          </div>
+          <p class="rr-error" id="rr-error" role="alert" hidden></p>
+          <div class="rr-actions">
+            <a class="rr-btn" id="rr-send" href="#involved">Open in my email</a>
+            <button class="rr-btn rr-btn-secondary" type="button" id="rr-copy">Copy request</button>
+            <a class="rr-btn rr-btn-secondary" id="rr-portal" href="https://portofcc.nextrequest.com/" rel="noopener" hidden>Open agency portal</a>
+          </div>
+          <p class="rr-help" id="rr-status" role="status"></p>
+          <p class="rr-help">Review the request before you send it. This is a writing aid, not legal advice. The <a href="https://dir.texas.gov/site-policies/texas-public-information-act" rel="noopener">Texas Public Information Act</a> covers requests to government agencies.</p>
+        </form>
       </div>
     </section>
 

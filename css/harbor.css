@@ -145,3 +145,33 @@ body.home-v2 .hih-hero .hih-lede { text-align: left; margin-left: auto !importan
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
+
+/* Get involved: records request builder */
+.rr-note { background: #eff6ff; border-left: 4px solid #0b1f3a; padding: 0.7rem 0.9rem; border-radius: 4px; max-width: 46rem; }
+.rr-form { max-width: 46rem; margin-top: 1rem; }
+.rr-field { margin: 0 0 0.9rem; border: 0; padding: 0; }
+.rr-field label, .rr-choices legend { display: block; font-weight: 700; margin: 0 0 0.3rem; }
+.rr-field input[type="text"], .rr-field input[type="email"], .rr-field select, .rr-field textarea {
+  width: 100%; box-sizing: border-box; font: inherit; color: #0b1f3a; background: #fff;
+  border: 1px solid #64748b; border-radius: 6px; padding: 0.55rem 0.65rem; min-height: 44px;
+}
+.rr-field textarea { min-height: 5rem; resize: vertical; }
+#rr-preview { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92rem; line-height: 1.45; background: #f8fafc; }
+.rr-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.rr-choices label { display: flex; gap: 0.55rem; align-items: flex-start; font-weight: 400; margin: 0.35rem 0; }
+.rr-choices input { margin-top: 0.3rem; width: 1.1rem; height: 1.1rem; flex: 0 0 auto; }
+.rr-help { margin: 0.35rem 0 0; color: #334155; font-size: 0.95rem; }
+.rr-error { color: #9f1239; font-weight: 700; }
+.rr-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.4rem; }
+.rr-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  padding: 0.55rem 0.9rem; border-radius: 8px; font: inherit; font-weight: 700;
+  background: #0b1f3a; color: #fff !important; border: 2px solid #0b1f3a; text-decoration: none; cursor: pointer;
+}
+.rr-btn-secondary { background: #fff; color: #0b1f3a !important; }
+.rr-btn[hidden] { display: none; }
+.rr-btn:focus-visible, .rr-field input:focus-visible, .rr-field select:focus-visible, .rr-field textarea:focus-visible {
+  outline: 3px solid #2563eb; outline-offset: 2px;
+}
+.rr-correct { margin-top: 1rem; }
+@media (max-width: 600px) { .rr-row { grid-template-columns: minmax(0, 1fr); } }
