@@ -1,0 +1,298 @@
+/* Homepage tidy-up (index.html only). Loaded after every other sheet.
+ * Groups the nav into menus, puts a slim sticky bar under the hero, gives each
+ * section the same spacing and heading style, and makes the sites table usable on phones.
+ * No data, map or script behavior is changed here. */
+
+html { scroll-padding-top: 4.75rem; }
+.home-tidy { --home-gap: 1.25rem; }
+
+/* ---------- Sticky bar: menu + language ---------- */
+.site-bar-outer {
+  position: sticky;
+  top: 0;
+  z-index: 1800;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+.site-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  padding-top: 0.3rem;
+  padding-bottom: 0.3rem;
+}
+.site-bar .lang-picker {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0 auto;
+  max-width: none;
+}
+.site-bar .lang-picker-label { font-size: 0.85rem; color: var(--muted); }
+.site-bar .lang-picker select {
+  min-height: 40px;
+  min-width: 9.5rem;
+  width: auto;
+  font-size: 0.95rem;
+}
+[dir="rtl"] .site-bar .lang-picker { margin: 0 auto 0 0; }
+
+/* Primary nav: a few top-level items, the rest in menus */
+.site-nav {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.1rem;
+  max-width: none;
+  margin: 0;
+}
+.site-nav > a,
+.site-nav > button.adults-only-tab,
+.site-nav summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.65rem;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--link);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.site-nav > a:hover,
+.site-nav > button.adults-only-tab:hover,
+.site-nav summary:hover,
+.site-nav > a:focus-visible,
+.site-nav > button.adults-only-tab:focus-visible,
+.site-nav summary:focus-visible {
+  background: #efeae2;
+  color: var(--link-hover);
+}
+.site-nav > a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
+.site-nav > button.adults-only-tab[aria-expanded="true"] { text-decoration: underline; text-underline-offset: 6px; }
+.site-nav summary { list-style: none; }
+.site-nav summary::-webkit-details-marker { display: none; }
+.site-nav summary::after {
+  content: "";
+  margin-inline-start: 0.45rem;
+  padding: 2.5px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translateY(-2px);
+}
+.site-nav details[open] > summary::after { transform: rotate(-135deg) translateY(-1px); }
+.site-nav details[open] > summary { background: #efeae2; }
+
+.nav-group { position: relative; }
+.nav-panel {
+  position: absolute;
+  top: calc(100% + 2px);
+  inset-inline-start: 0;
+  z-index: 1;
+  min-width: 15rem;
+  max-height: calc(100vh - 7rem);
+  overflow: auto;
+  padding: 0.35rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(28, 25, 23, 0.18);
+}
+.nav-group--end .nav-panel { inset-inline-start: auto; inset-inline-end: 0; }
+.nav-group--wide .nav-panel { width: 34rem; max-width: calc(100vw - 2rem); }
+.nav-group--wide .nav-panel ul { columns: 2; column-gap: 0.4rem; }
+.nav-panel ul { list-style: none; margin: 0; padding: 0; }
+.nav-panel li { break-inside: avoid; margin: 0; }
+.nav-panel a {
+  display: block;
+  padding: 0.5rem 0.7rem;
+  border-radius: 6px;
+  font-size: 0.93rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--link);
+  text-decoration: none;
+}
+.nav-panel a:hover,
+.nav-panel a:focus-visible { background: #efeae2; color: var(--link-hover); }
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--card);
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.nav-toggle::before { content: "\2630"; font-size: 1.1rem; line-height: 1; }
+.nav-toggle.is-open::before { content: "\2715"; }
+.nav-toggle:hover,
+.nav-toggle:focus-visible { background: var(--link); border-color: var(--link); }
+
+/* ---------- Phone and small tablet: menu button, stacked accordions ---------- */
+@media (max-width: 900px) {
+  .nav-js .nav-toggle { display: inline-flex; }
+  .site-nav {
+    order: 3;
+    flex: 1 1 100%;
+    display: block;
+    padding: 0.2rem 0 0.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .nav-js .site-nav { display: none; max-height: calc(100vh - 4.5rem); max-height: calc(100dvh - 4.5rem); overflow-y: auto; overscroll-behavior: contain; }
+  .nav-js .site-nav.is-open { display: block; }
+  .site-nav > a,
+  .site-nav > button.adults-only-tab,
+  .site-nav summary {
+    display: flex;
+    width: 100%;
+    min-height: 46px;
+    justify-content: space-between;
+    white-space: normal;
+    text-align: start;
+    border-radius: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .site-nav > button.adults-only-tab { justify-content: flex-start; border-bottom: 0; }
+  .nav-group { position: static; }
+  .nav-panel,
+  .nav-group--end .nav-panel,
+  .nav-group--wide .nav-panel {
+    position: static;
+    width: auto;
+    max-width: none;
+    max-height: none;
+    margin: 0 0 0.25rem 0.5rem;
+    padding: 0.2rem 0 0.2rem 0.25rem;
+    border: 0;
+    border-inline-start: 3px solid var(--line);
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+  .nav-group--wide .nav-panel ul { columns: 1; }
+  .nav-panel a { padding: 0.65rem 0.7rem; }
+  .site-bar .lang-picker { order: 2; }
+  .nav-toggle { order: 1; }
+}
+@media (max-width: 900px) and (min-width: 560px) {
+  .nav-group--wide .nav-panel ul { columns: 2; }
+}
+@media (max-width: 400px) {
+  .site-bar { gap: 0.25rem 0.6rem; }
+  .site-bar .lang-picker select { min-width: 7.5rem; max-width: 9.5rem; }
+  .site-bar .lang-picker-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* ---------- One spacing and heading rhythm for the page body ---------- */
+.home-tidy main { padding-top: 1rem; padding-bottom: 2rem; }
+.home-tidy main > .safety-bar { margin: 0 0 var(--home-gap); }
+.home-tidy main .nearby,
+.home-tidy main .home-note,
+.home-tidy main .records-lang-note { margin: 0 0 var(--home-gap); max-width: none; }
+.home-tidy main h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.home-tidy main .nearby p,
+.home-tidy .lede { max-width: 46rem; }
+.home-tidy main .nearby > p:last-child { margin-bottom: 0; }
+
+/* Search box: the long "how distances are measured" note is one tap away */
+.nearby-more { margin: 0 0 0.75rem; max-width: 46rem; }
+.nearby-more > summary { display: inline-block; cursor: pointer; font-size: 0.9rem; font-weight: 600; color: var(--link); }
+.nearby-more > summary:hover { color: var(--link-hover); }
+.nearby-more .nearby-note { margin: 0.4rem 0 0 !important; }
+
+/* Alerts box and its extended-alerts line read as one block */
+.home-tidy main .alerts-box { margin-bottom: 0.5rem; }
+.home-tidy main .nearby-note[data-dmnm-extended-alerts-link] { margin: 0 0 var(--home-gap) !important; padding: 0 0.25rem; max-width: none; }
+
+/* Two collapsed notes (safety, about this data), side by side on wide screens */
+.home-notes { display: grid; grid-template-columns: 1fr; gap: 0.75rem; margin: 0 0 var(--home-gap); align-items: start; }
+@media (min-width: 900px) { .home-notes { grid-template-columns: 1fr 1fr; gap: 1rem; } }
+.home-tidy .home-notes .home-note { margin: 0; max-width: none; padding: 0; }
+.home-note > details > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  list-style: none;
+}
+.home-note > details > summary::-webkit-details-marker { display: none; }
+.home-note > details > summary::before { content: "\25B8"; flex: 0 0 auto; color: var(--muted); }
+.home-note > details[open] > summary::before { content: "\25BE"; }
+.home-note > details > summary:hover { background: #f7f2ea; }
+.home-note > details > summary h2 { margin: 0; font-size: 1.05rem; }
+.home-note > details > :not(summary) { margin-left: 1rem; margin-right: 1rem; }
+.home-note > details > :last-child { margin-bottom: 1rem; }
+.home-tidy .about-data p { font-size: 0.93rem; }
+
+/* Tracker section: lede, schedule note, map, filters, table */
+.home-tracker { margin: 0; }
+.home-tracker > h2 { padding-top: 0.25rem; }
+.home-tidy .home-tracker .lede { font-size: 1rem; margin: 0 0 0.6rem; }
+.home-tidy .data-schedule-note { margin: 0 0 0.75rem; font-size: 0.93rem; color: #44403c; }
+.home-tidy .home-tracker .legend { margin-top: 0.4rem; }
+
+@media (max-width: 700px) {
+  /* Filters in two columns instead of seven stacked full-width boxes */
+  .home-tidy .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 0.6rem; }
+  .home-tidy .filters label:first-child { grid-column: 1 / -1; }
+  .home-tidy .filters input[type="search"] { min-width: 0; }
+
+  /* The sites table was squeezed to one letter per line (about 41,000 px tall).
+   * Keep real column widths and scroll sideways inside the table box instead. */
+  .home-tidy .table-wrap { -webkit-overflow-scrolling: touch; }
+  .home-tidy #sites-table { min-width: 44rem; word-break: normal; overflow-wrap: normal; }
+  .home-tidy #sites-table th,
+  .home-tidy #sites-table td { white-space: normal; word-break: normal; overflow-wrap: normal; vertical-align: top; }
+  .home-tidy #sites-table th:first-child,
+  .home-tidy #sites-table td:first-child { min-width: 13rem; }
+  .home-tidy #sites-table td a { word-break: normal; overflow-wrap: break-word; }
+  .home-tidy #sites-table td.types { min-width: 9rem; }
+}
+
+@media print {
+  .site-bar-outer { display: none; }
+}
+
+/* THO-120: grouped link lists under the tracker heading */
+.home-link-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem 1.5rem;margin:.5rem 0 1rem}
+.home-link-groups .hlg h3{font-size:1rem;margin:.25rem 0 .35rem}
+.home-link-groups .hlg ul{margin:0;padding-left:1.2rem}
+.home-link-groups .hlg li{margin:.2rem 0;overflow-wrap:anywhere}
+@media (max-width:760px){.home-link-groups{grid-template-columns:1fr}}
+
+/* THO-120: ZIP proximity card and hero explainer */
+.zc-box{margin:.8rem 0;padding:.7rem .9rem;border:1px solid #d6d3d1;border-left:4px solid #9a3412;border-radius:6px;background:#fafaf9;overflow-wrap:anywhere}
+.zc-box h3{margin:0 0 .3rem;font-size:1.05rem;line-height:1.35}
+.zc-list{margin:.3rem 0;padding-left:1.2rem}
+.zc-explain{margin:.4rem 0 0;color:var(--muted,#57534e);font-size:.9em}
+.hero-explain{margin:.5rem 0 0;max-width:46rem;font-size:1rem;line-height:1.4;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+
+/* THO-120: FAQ */
+.home-faq{margin:1rem 0}
+.faq-item{border:1px solid #d6d3d1;border-radius:6px;padding:.4rem .75rem;margin:.4rem 0;background:#fafaf9}
+.faq-item summary{cursor:pointer;font-weight:600}
+.faq-item p{margin:.4rem 0}
+.faq-src{font-size:.9em;color:var(--muted,#57534e)}
